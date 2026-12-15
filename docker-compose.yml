@@ -16,7 +16,7 @@ services:
       - "wg-access-server-data:/data"
       # - "./config.yaml:/config.yaml:ro" # an optional config file
     environment:
-      WG_ADMIN_USERNAME: "${WG_ADMIN_NAME}"
+      WG_ADMIN_USERNAME: "${WG_ADMIN_NAME:?}"
       WG_ADMIN_PASSWORD: "${WG_ADMIN_PASSWORD:?set WG_ADMIN_PASSWORD, the password of the admin account}"
       WG_WIREGUARD_PRIVATE_KEY: "${WG_WIREGUARD_PRIVATE_KEY:?set WG_WIREGUARD_PRIVATE_KEY, e.g. to the output of wg genkey}"
     ports:
