@@ -2,6 +2,7 @@ import React from 'react';
 import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import Navigation from './components/Navigation';
+import { Footer } from './components/Footer';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { observer } from 'mobx-react';
 import { grpc } from './Api';
@@ -55,11 +56,14 @@ export const App = observer(function App() {
 
   return (
     <Router>
-      <ThemeProvider theme={appTheme(AppState.darkMode)}>
+      <ThemeProvider theme={appTheme(AppState.darkMode, AppState.info?.branding)}>
         <CssBaseline />
-        <Navigation />
-        <Box component="div" sx={{ m: 2 }}>
-          {pageContent()}
+        <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+          <Navigation />
+          <Box component="div" sx={{ m: 2 }}>
+            {pageContent()}
+          </Box>
+          <Footer />
         </Box>
       </ThemeProvider>
     </Router>
